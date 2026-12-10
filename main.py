@@ -15,6 +15,8 @@ def main() -> None:
         raise ValueError("entry text must be 1-200 non-whitespace characters")
     if "\n" in TEXT or "\r" in TEXT:
         raise ValueError("entry text must be a single line")
+    if TEXT != TEXT.strip() or any(ord(ch) < 32 or ord(ch) == 127 for ch in TEXT):
+        raise ValueError("entry text must not have surrounding whitespace or control characters")
 
     output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(os.path.abspath(output_path))
